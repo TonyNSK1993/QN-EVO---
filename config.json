@@ -1,0 +1,144 @@
+{
+  "version": "6.0-alpha3",
+  "name": "QN-EVO FlyConnectome Minimal",
+  "qn": {
+    "model_path": "./qn_model.gguf",
+    "context_length": 8192,
+    "temperature": 0.8,
+    "n_gpu_layers": 0,
+    "n_threads": 8,
+    "max_tokens": 256
+  },
+  "steering": {
+    "enabled": true,
+    "layer": 15,
+    "alpha": 0.8,
+    "mode": "impulse_projection",
+    "auto_calibrate": true,
+    "signal_dim": 128,
+    "tokens_per_dimension": 64,
+    "projection_seed": 20261210,
+    "max_bias": 3.0,
+    "gain": 5.0,
+    "projection_note": "fixed deterministic sparse basis; no semantic token groups"
+  },
+  "event_bus": {
+    "max_subscribers": 200,
+    "timeout_ms": 100,
+    "max_log_size": 10000
+  },
+  "swarms": {
+    "total_agents": 160,
+    "signal_dim": 128,
+    "learning_rate": 0.01,
+    "groups": [
+      "group_1_analysis",
+      "group_2_somatic",
+      "group_3_emotion",
+      "group_4_linguist"
+    ]
+  },
+  "evo": {
+    "max_parallel_cells": 5,
+    "cell_timeout_seconds": 300,
+    "max_generations": 10,
+    "sandbox_path": "./evo/sandbox"
+  },
+  "memory": {
+    "max_experiences": 10000,
+    "faiss_index_path": "./qn/memory/faiss_index",
+    "embedding_model": "all-MiniLM-L6-v2"
+  },
+  "vitalis": {
+    "bpm": 72,
+    "phases": [
+      "systole",
+      "diastole",
+      "pause"
+    ],
+    "initiative_enabled": true,
+    "initiative_cooldown": 0,
+    "monologue_interval": 300,
+    "autobiography_path": "qn/memory/autobiographical.json",
+    "thresholds": {
+      "social_hunger": 0.6,
+      "time_idle": 0.5,
+      "time_anticipation": 0.7
+    },
+    "initiative_delta_threshold": 0.12,
+    "initiative_min_active_signals": 3,
+    "initiative_persistence_observations": 2,
+    "initiative_evidence_decay": 0.72,
+    "initiative_journal_path": "logs/initiative.jsonl",
+    "initiative_score_threshold": 0.65,
+    "initiative_store_path": "data/initiative_core.sqlite3",
+    "state_modulation_gain": 0.08,
+    "initiative_public_cooldown": 300,
+    "initiative_free_continuation": true
+  },
+  "gui": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "debug": false,
+    "theme": "dark_neon"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    "file": "./logs/qn_evo.log"
+  },
+  "neuroconnect": {
+    "enabled": true,
+    "decay": 0.82,
+    "input_gain": 1.35,
+    "recurrence": 0.12,
+    "inhibition": 0.08,
+    "description": "CPU-only recurrent state layer: decay, local excitation and inhibition; disable for legacy A/B baseline.",
+    "fly_connectome": {
+      "enabled": true,
+      "neurons": 1024,
+      "device": "cpu",
+      "input_rate_hz": 180.0,
+      "readout_gain": 0.15,
+      "description": "Optional real FlyWire v783 induced subgraph; CPU, 1024 neurons, 1.8 ms simulation per QN update. Enable only after preparing data."
+    }
+  },
+  "brain_lab": {
+    "enabled": true,
+    "db_path": "data/brain_lab.sqlite3",
+    "target_neurons": 10000000,
+    "neurons_per_population": 32,
+    "max_active_routes": 10000,
+    "route_interval_s": 0.5,
+    "max_events": 2000,
+    "max_experiences": 10000,
+    "description": "Sparse event-driven prototype; 10M is target capacity, current runtime instantiates compact populations only."
+  },
+  "world": {
+    "enabled": true,
+    "autostart": true,
+    "autonomous": true,
+    "width": 25,
+    "height": 17,
+    "sensor_radius": 4,
+    "sound_radius": 10,
+    "sound_duration_ticks": 20,
+    "song_interval_ticks": [10, 18],
+    "tick_seconds": 1.0,
+    "decision_interval_seconds": 8.0,
+    "seed": 4312026,
+    "db_path": "data/qn_world.sqlite3",
+    "jsonl_path": "logs/qn_world.jsonl",
+    "causal_trace_path": "logs/qn_causal_trace.jsonl",
+    "description": "Autonomous environment with a central echo clearing and acoustic events. Hidden ethical hypothesis is not encoded in the QN observation, policy, or reward."
+  },
+  "experience": {
+    "enabled": true,
+    "db_path": "data/unified_experience.sqlite3",
+    "thinking_enabled": true,
+    "context_chars": 4800,
+    "impulse_continuation_turns": 2,
+    "continuation_min_seconds": 1.0,
+    "continuation_similarity_stop": 0.72
+  }
+}

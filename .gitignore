@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+qn_model.gguf
+*.gguf
+logs/*.log
+qn/memory/autobiographical.json
+qn/memory/faiss_index/*
